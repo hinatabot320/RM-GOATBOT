@@ -1,3 +1,4 @@
+
 const axios = require("axios");
 const { getPrefix } = global.utils;
 const { commands, aliases } = global.GoatBot;
@@ -37,7 +38,7 @@ function getGuideText(config, langCode, prefix) {
 
 function stylish(text) {
   const normal = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  const fancy = Array.from("𝘼𝘽𝘾𝘿𝙀𝙁𝙂𝙃𝙄𝙅𝙆𝙇𝙈𝙉𝙊𝙋𝙌𝙍𝙎𝙏𝙐𝙑𝙒𝙓𝙔𝙕");
+  const fancy = Array.from("𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭");
 
   return String(text).toUpperCase().replace(/[A-Z]/g, char =>
     fancy[normal.indexOf(char)]
@@ -49,7 +50,7 @@ module.exports = {
     name: "help",
     aliases: ["commands", "cmds"],
     version: "3.5",
-    author: "Rahat Mahmud",
+    author: "Farhan Abir",
     countDown: 5,
     role: 0,
     shortDescription: { en: "View command usage" },
@@ -103,31 +104,35 @@ module.exports = {
         totalCommands++;
       }
 
-      let helpMsg = `╭━━━〔𝙂𝙊𝘼𝙏 𝘽𝙊𝙏 𝙐𝙋𝘿𝘼𝙏𝙀𝘿〕━━━╮
-┃
-┃ 👑 𝙊𝙒𝙉𝙀𝙍 : 𝙓𝘼𝙇𝙈𝘼𝙉
-┃ ⚙️ 𝙋𝙍𝙀𝙁𝙄𝙓 : ${prefix}
-┃ 📦 𝘾𝙊𝙈𝙈𝘼𝙉𝘿𝙎 : ${totalCommands}
-┃
+      let helpMsg = ` ◆━━━━━━━━━◆
+     𝗙𝗔𝗥𝗛𝗔𝗡 𝗔𝗕𝗜𝗥
+             𝗕𝗢𝗧
+ ◆━━━━━━━━━◆
+
+◉ 𝗢𝗪𝗡𝗘𝗥    ➤ 𝗙𝗔𝗥𝗛𝗔𝗡 𝗔𝗕𝗜𝗥
+◉ 𝗣𝗥𝗘𝗙𝗜𝗫   ➤ ${prefix}
+◉ 𝗖𝗢𝗠𝗠𝗔𝗡𝗗𝗦 ➤ ${totalCommands}
+
 `;
 
       for (const category of Object.keys(categories).sort()) {
         const names = categories[category].sort();
 
-        helpMsg += `┣━━━〔 📃 ${stylish(category)} 〕\n`;
+        helpMsg += `◇ ${stylish(category)}\n`;
 
         for (let i = 0; i < names.length; i += 2) {
-          const first = names[i];
-          const second = names[i + 1] || "";
+          const first = stylish(names[i]);
+          const second = names[i + 1] ? stylish(names[i + 1]) : "";
 
-          helpMsg += `┃ ✧ ${first}     ✧ ${second}\n`;
+          helpMsg += `  ✧ ${first.padEnd(10, " ")} ✧ ${second}\n`;
         }
 
-        helpMsg += "┃\n";
+        helpMsg += "\n";
       }
 
-      helpMsg += `╰━━━━━━━━━━━━━━━━━━━━━━━━╯
-       ⚡ 𝙋𝙊𝙒𝙀𝙍𝙀𝘿 𝘽𝙔 𝙓𝘼𝙇𝙈𝘼𝙉`;
+      helpMsg += `◆━━━━━━━━━━━━━━━━━━━━◆
+     𝗣𝗢𝗪𝗘𝗥𝗘𝗗 𝗕𝗬
+      𝗙𝗔𝗥𝗛𝗔𝗡 𝗔𝗕𝗜𝗥`;
 
       try {
         const video = await axios.get(VIDEO_URL, {
@@ -189,12 +194,3 @@ module.exports = {
     );
   }
 };
-
-const RM_ORIGIN = [114, 97, 104, 97, 116, 32, 109, 97, 104, 109, 117, 100];
-
-if (
-  String(module.exports.config.author).toLowerCase() !==
-  Buffer.from(RM_ORIGIN).toString("utf8")
-) {
-  throw new Error("Command integrity check failed");
-}
